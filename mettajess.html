@@ -1,0 +1,840 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Feliz Cumpleaños Mettajess 💛</title>
+
+<style>
+body{
+    margin:0;
+    font-family: Arial, sans-serif;
+    background:url('mettajessfondo.jpg') no-repeat center fixed;
+    background-size:cover;
+    color:#333;
+}
+.pantalla{ display:none; min-height:100vh; padding:40px 20px; }
+#inicio{ display:block; }
+
+header {
+    text-align:center;
+    padding:40px 20px;
+    font-size:55px;
+    font-weight:bold;
+    background: linear-gradient(90deg, #ff60c6, #ffe600, #9d60ff);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    animation: brillo 3s infinite linear, flotar 3s infinite ease-in-out;
+    text-shadow: 0 0 20px rgba(255,255,255,.8);
+}
+
+@keyframes brillo {
+    0% { filter: drop-shadow(0 0 5px #fff); }
+    50% { filter: drop-shadow(0 0 25px #ffe600); }
+    100% { filter: drop-shadow(0 0 5px #fff); }
+}
+
+.grid{
+    width:90%;
+    max-width:1100px;
+    margin:auto;
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(200px,1fr));
+    gap:25px;
+}
+.card {
+    background:rgba(255,255,255,.75);
+    border-radius:20px;
+    padding:25px;
+    text-align:center;
+    font-size:20px;
+    font-weight:bold;
+    cursor:pointer;
+    box-shadow:0 0 20px rgba(255,182,222,.6);
+    backdrop-filter:blur(6px);
+    transition:.3s;
+    animation: pulse 4s infinite;
+}
+
+@keyframes pulse {
+    0% { transform: scale(1); box-shadow:0 0 15px #ff9ed8; }
+    50% { transform: scale(1.05); box-shadow:0 0 30px #ffe600; }
+    100% { transform: scale(1); box-shadow:0 0 15px #ff9ed8; }
+}
+}
+.card:hover{
+    box-shadow:0 0 30px #ffe600;
+    background:rgba(255,255,200,.9);
+    transform:scale(1.07);
+}
+
+.contenido{
+    max-width:900px;
+    margin:60px auto;
+    background:rgba(255,255,255,.85);
+    padding:30px;
+    border-radius:25px;
+    box-shadow:0 0 25px rgba(255,182,222,.7);
+}
+.contenido h2{
+    text-align:center;
+    color:#ff60c6;
+}
+
+.boton {
+    display:block;
+    margin:30px auto 0;
+    padding:12px 25px;
+    background:#ff9ed8;
+    color:white;
+    font-weight:bold;
+    border:none;
+    border-radius:15px;
+    cursor:pointer;
+    box-shadow:0 0 15px rgba(255,150,215,.7);
+    transition:.3s;
+    animation: rebote 2s infinite;
+}
+
+@keyframes rebote {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-5px); }
+}
+.boton:hover{
+    background:#ffe600;
+    color:#444;
+    transform:scale(1.1);
+}
+
+.imagenes{
+    display:flex;
+    gap:20px;
+    justify-content:center;
+    flex-wrap:wrap;
+}
+.imagenes img{
+    width:45%;
+    border-radius:15px;
+    cursor:pointer;
+    box-shadow:0 0 15px rgba(0,0,0,.3);
+}
+
+#modal{
+    display:none;
+    position:fixed;
+    inset:0;
+    background:rgba(0,0,0,.8);
+    justify-content:center;
+    align-items:center;
+    z-index:999;
+}
+#modal img{
+    max-width:90%;
+    max-height:90%;
+    border-radius:20px;
+}
+
+video{
+    width:100%;
+    border-radius:20px;
+}
+
+/* Etiquetas de sección con fondo blanco alrededor (mejor legibilidad) */
+.section-title{
+    text-align:center;
+    color:#ff60c6;
+    margin:0 auto 12px;
+}
+.section-chip{
+    display:inline-block;
+    background:rgba(255,255,255,.97);
+    color:#ff60c6;
+    padding:8px 14px;
+    border-radius:22px;
+    box-shadow:
+        0 0 0 6px #ffffff,
+        0 4px 14px rgba(0,0,0,.15);
+}
+.section-space{ margin-top:30px; }
+
+.texto-secreto {
+  display: none; /* oculto por defecto */
+  font-size: 16px;
+  line-height: 1.6;
+  margin-top: 20px;
+}
+
+/* cuando el contenedor tenga la clase activa, se muestra */
+.contenido.mostrar-secreto .texto-secreto {
+  display: block;
+}
+
+
+</style>
+</head>
+
+<body>
+
+<!-- MODAL -->
+<div id="modal" onclick="cerrarModal()">
+    <img id="modalImg">
+</div>
+
+<!-- INICIO -->
+<div id="inicio" class="pantalla">
+<header>🎉 FELIZ CUMPLEAÑOS METTAJESS 🎉</header>
+
+<!-- Novio -->
+<h3 class="section-title"><span class="section-chip">💖 Novio de Mettajess</span></h3>
+<div class="grid">
+  <div class="card" onclick="mostrar('black')">💛 Black</div>
+</div>
+
+<!-- Tía -->
+<h3 class="section-title section-space"><span class="section-chip">💛 Tía Pollito</span></h3>
+<div class="grid">
+  <div class="card" onclick="mostrar('katkat')">💖 Katkat</div>
+</div>
+
+<!-- Esposas -->
+<h3 class="section-title section-space"><span class="section-chip">💍 Esposas de Jess</span></h3>
+<div class="grid">
+  <div class="card" onclick="mostrar('cowokie')">💍 Cowokie</div>
+  <div class="card" onclick="mostrar('missvalcrep')">💍 Missvalcrep</div>
+</div>
+
+<!-- Moderadores -->
+<h3 class="section-title section-space"><span class="section-chip">⚜️⛏️ Moderadores</span></h3>
+<div class="grid">
+  <div class="card" onclick="mostrar('Bryanatsu')">Bryanatsu</div>
+  <div class="card" onclick="mostrar('Cristalix')">🌿 CristalixVT</div>
+  <div class="card" onclick="mostrar('Maycsito')">Maycsito</div>
+</div>
+
+<!-- Pollitos -->
+<h3 class="section-title section-space"><span class="section-chip">🐣🐥🐤 Pollitos</span></h3>
+<div class="grid">
+  <div class="card" onclick="mostrar('Cuate')">Cuate</div>
+  <div class="card" onclick="mostrar('Tbans')">Tb ans</div>
+  <div class="card" onclick="mostrar('Carlitos')">Carlitos</div>
+  <div class="card" onclick="mostrar('Layton')">Layton</div>
+  <div class="card" onclick="mostrar('Razor')">Razor</div>
+  <div class="card" onclick="mostrar('Ian')">Ian (Wraith)</div>
+  <div class="card" onclick="mostrar('Lucinaruki')">Lucinaruki</div>
+  <div class="card" onclick="mostrar('Pollitoluis')">Pollitoluis</div>
+  <div class="card" onclick="mostrar('Misael')">Misael</div>
+  <div class="card" onclick="mostrar('DanAE')">DanÆ</div>
+  <div class="card" onclick="mostrar('Hioloas')">Hioloas</div>
+  <div class="card" onclick="mostrar('Purple')">Purple</div>
+  <div class="card" onclick="mostrar('Jazmin')">Jazmin</div>
+  <div class="card" onclick="mostrar('Funas')">Funas</div>
+  <div class="card" onclick="mostrar('Brocoli')">Brocoli</div>
+  <div class="card" onclick="mostrar('Antonio')">Antonio</div>
+<div class="card" onclick="mostrar('Yopo')">Yopo</div>
+<div class="card" onclick="mostrar('BigBoy')">BigBoy</div>
+</div>
+</div>
+
+<!-- SECCIONES ESPECIALES -->
+<div id="Cuate" class="pantalla">
+<div class="contenido">
+<h2>Cuate</h2>
+<div class="imagenes">
+<img src="cuatecarta.png" onclick="abrirModal(this.src)">
+<img src="cuatedibujo.png" onclick="abrirModal(this.src)">
+</div>
+<button class="boton" onclick="volver()">Volver</button>
+</div>
+</div>
+
+<div id="Antonio" class="pantalla">
+<div class="contenido">
+<h2>Antonio</h2>
+<video src="antoniovideo.mp4" controls></video>
+<button class="boton" onclick="volver()">Volver</button>
+</div>
+</div>
+
+<div id="Cristalix" class="pantalla">
+  <div class="contenido">
+    <h2>🌿 CristalixVT</h2>
+    <p>HOLA JESS FELIZ CUMPLEAÑOS TQM 💗</p>
+
+    <!-- Imagen pequeña 1 a la izquierda -->
+    <img src="cristalixfoto1.png"
+         alt="Cristalix foto 1"
+         style="width:120px; float:left; margin:10px; border-radius:10px; box-shadow:0 0 10px rgba(0,0,0,.3);">
+
+    <!-- Imagen pequeña 2 a la derecha -->
+    <img src="cristalixfoto2.png"
+         alt="Cristalix foto 2"
+         style="width:120px; float:right; margin:10px; border-radius:10px; box-shadow:0 0 10px rgba(0,0,0,.3);">
+
+    <!-- Video grande 1 -->
+    <video src="cristalixvideo1.mp4" controls
+           style="width:100%; border-radius:15px; 
+                  box-shadow:0 0 15px rgba(0,0,0,.3); 
+                  margin:20px 0; clear:both;">
+      Tu navegador no soporta el elemento de video.
+    </video>
+
+    <!-- Video grande 2 -->
+    <video src="cristalixvideo2.mp4" controls
+           style="width:100%; border-radius:15px; 
+                  box-shadow:0 0 15px rgba(0,0,0,.3); 
+                  margin:20px 0;">
+      Tu navegador no soporta el elemento de video.
+    </video>
+
+    <!-- Botón que lleva a otra página -->
+    <a href="creditos.html" class="boton">Créditos finales</a>
+  </div>
+</div>
+
+<!-- SECCIONES BASE -->
+<div id="black" class="pantalla">
+  <div class="contenido">
+    <h2>Black</h2>
+
+    <!-- Texto en negrita -->
+    <p style="text-align:justify; font-size:18px; line-height:1.6; margin-bottom:20px;">
+      <strong>
+        Hola bebe<3 , Feliz cumpleaños espero que la hayas pasado muy bien hoy que es tu dia tan especial mi niña preciosa , que hayas comido rico y que lo hayas pasado de lo mas lindo , namas decirte que desde que comenzamos a hablar dia con dia poco a poco hasta hacernos pareja , me has hecho muy feliz el que me hayas estado acompañando todos estos meses , fuiste mi hermoso regalo del 2025 , algo que ni de chiste tenia por la mente por que yo andaba ahi namas existiendo hasta que llegaste tu a mi vida preciosa , en fin que sepas que te amo mucho con todo mi corazon , ojala haya salido bien eso que te comente para darte tu obsequio en el mismo dia que tenga que dartelo , si no se pudo en el mismo dia una disculpa mi princesa hice todo lo que pude en mi mano , pero te aseguro que se mejorara para la proxima , en fin no te entretengo mas por que no se que tanto puedo escribirte por aqui y por que no me puedo expresar del todo bien ya que me da verguencita el hecho de saber que cristalix lo andara leyendo o algo o ya que lo estes leyendo tu en publico jajaja ay jsjsjs, feliz cumpleaños mi vida bella , te quiero mucho, te amo demaciado , te mando muchos besitos , muack muack <3
+      </strong>
+    </p>
+
+    <!-- Imagen grande con ampliación al hacer clic -->
+    <img src="blackimagen.png"
+         alt="Regalo de Black"
+         onclick="abrirModal(this.src)"
+         style="width:100%; border-radius:15px; 
+                box-shadow:0 0 15px rgba(0,0,0,.3); 
+                cursor:pointer; margin-bottom:20px;">
+
+    <button class="boton" onclick="volver()">Volver</button>
+  </div>
+</div>
+
+<div id="katkat" class="pantalla">
+  <div class="contenido">
+    <h2>Katkat</h2>
+    <img src="katkatdibujo.png"
+         alt="Regalo de Katkat"
+         onclick="abrirModal(this.src)"
+         style="width:100%; border-radius:15px; box-shadow:0 0 15px rgba(0,0,0,.3); cursor:pointer;">
+    <button class="boton" onclick="volver()">Volver</button>
+  </div>
+</div>
+
+<div id="cowokie" class="pantalla">
+  <div class="contenido">
+    <h2>Cowokie</h2>
+
+    <!-- Texto en negrita con fuente elegante -->
+    <p style="font-family:'Georgia', 'Times New Roman', serif; 
+              font-size:18px; 
+              line-height:1.6; 
+              text-align:justify; 
+              margin-bottom:20px;">
+      <strong>
+        Feliz cumpleaños a mi bella, hermosa, diosa, preciosa, maravillosa, divertida, carismática, amable, dulce, cariñosa, inigualable entre muchísimas palabras más que nunca serán suficientes para describir todo el amor, cariño, respeto y felicidad, mi querida ángelita, la luz de mis ojos que con aquella belleza insuperable me alegra los días, es un honor acompañarte en un cumpleaños más, muchísimas gracias por permitirme otro año más a tu lado.
+        <br><br>
+        Siéndote honesta nunca creí que me enamoraría platónicamente de alguien de la manera en lo que estoy de ti, eres el amor de mi vida, eres una maravillosa amiga y aquella hermana que nació lejos de mí. Cada día me alegra saber que cuento contigo así como tú lo haces de mí.
+        <br><br>
+        Este año quise darte algo muy mío, precisamente en lo que soy buena y en lo que puse mucho amor, espero que en su momento lo recuerdes para usarlo en conjunto, no lo sé, tal vez en un servidor de Minecraft o alguna actividad similar (Probablemente tarde un poquito por cuestión de tiempo, perdón QwQ). 💖
+        <br><br>
+        Nuevamente, felicidades hermosa, disfruta de tu día y espero de todo corazón que lo que venga en tú vida sea prosperidad, salud, amor y dinero, mucho dinero.
+        <br><br>
+        — Cowokie, esposa de Jess. 🐰
+      </strong>
+    </p>
+
+    <!-- Imagen grande con ampliación al hacer clic -->
+    <img src="cowokieimagen.png"
+         alt="Regalo de Cowokie"
+         onclick="abrirModal(this.src)"
+         style="width:100%; border-radius:15px; 
+                box-shadow:0 0 15px rgba(0,0,0,.3); 
+                cursor:pointer; margin-bottom:20px;">
+
+    <button class="boton" onclick="volver()">Volver</button>
+  </div>
+</div>
+
+<div id="missvalcrep" class="pantalla">
+  <div class="contenido">
+    <h2>Missvalcrep</h2>
+
+    <!-- Texto en negrita encima de la imagen -->
+    <p style="text-align:center; margin-bottom:15px;">
+      <strong>
+        ESPOSAAAAAAAAAAAAAA PRECIOSA BELLA HERMOSA DIVINA CHULA DULCE DE MY 💛 MUCHISIMAS FELICIDADES PARA ESTA MUJER TAN PRECIOSA QUE NOS DIÓ LA ABUELA POLLITO, has sido un regalo desde que te conocí me has apoyado tanto y espero puedas seguir contando con mi apoyo para todo lo que necesites bella, se que no hablamos mucho pero ci ya sabe cualquier cosa que necesites bella aquí estaremos, un día mas de vida para semejante hermosura pero si quiero que sepas que el cariño y el aprecio que te tengo no se miden ni con las palabras que llego a escribir. Hay personas que aunque no parezcan estar siempre ocuparán un lugarcito especial ahí y espero poder seguir siendo parte en ese circulote de amor que tienes ❤️ 
+        <br><br>
+        Te deseo todo lo mejor en tu día especial bella que la pases muy bonito que coma un pastel rico y que lo que resta del año puedas continuar con esa felicidad que te destaca de muchos. Te deseo que nunca te falte amor, y que recuerdes lo valiosa que eres siempre como la madre de pollitos más juelte que puedes ser, que esa familia sigue creciendo poco a poco y que llegues mucho mas lejos preciosa.
+        <br><br>
+        Feliz cumpleaños!! y con mucho cariño tu esposa osita uvu
+      </strong>
+    </p>
+
+    <!-- Imagen grande con ampliación al hacer clic -->
+    <img src="missdibujo.png"
+         alt="Regalo de Missvalcrep"
+         onclick="abrirModal(this.src)"
+         style="width:100%; border-radius:15px; 
+                box-shadow:0 0 15px rgba(0,0,0,.3); 
+                cursor:pointer;">
+
+    <button class="boton" onclick="volver()">Volver</button>
+  </div>
+</div>
+
+<div id="Tbans" class="pantalla">
+  <div class="contenido">
+    <h2>Tb ans</h2>
+
+    <!-- Texto en negrita -->
+    <p style="text-align:justify; font-size:18px; line-height:1.6; margin-bottom:20px;">
+      <strong>
+        Feliz cumpleaños Jess, espero que lo hayas pasado bien en este día tan especial y bonito para ti.  
+        Hice lo mejor que pude con el dibujo xdxd, pero bueno, se le quiere musho mushooo
+      </strong>
+    </p>
+
+    <!-- Imagen grande con ampliación al hacer clic -->
+    <img src="tbimagen.png"
+         alt="Regalo de Tb ans"
+         onclick="abrirModal(this.src)"
+         style="width:100%; border-radius:15px; 
+                box-shadow:0 0 15px rgba(0,0,0,.3); 
+                cursor:pointer; margin-bottom:20px;">
+
+    <button class="boton" onclick="volver()">Volver</button>
+  </div>
+</div>
+
+<div id="Carlitos" class="pantalla">
+  <div class="contenido">
+    <h2>Carlitos</h2>
+
+    <!-- Texto en negrita -->
+    <p style="text-align:center; font-size:18px; margin-bottom:20px;">
+      <strong>
+        Mami Feliz cumpleaños la quiero mucho Espero que disfrute mucho su dia gracias por alegrarme siempre con streams la aprecio mucho
+      </strong>
+    </p>
+
+    <!-- Imagen grande con ampliación al hacer clic -->
+    <img src="carlitosimagen.png"
+         alt="Regalo de Carlitos"
+         onclick="abrirModal(this.src)"
+         style="width:100%; border-radius:15px; 
+                box-shadow:0 0 15px rgba(0,0,0,.3); 
+                cursor:pointer; margin-bottom:20px;">
+
+    <button class="boton" onclick="volver()">Volver</button>
+  </div>
+</div>
+
+<div id="Layton" class="pantalla">
+  <div class="contenido">
+    <h2>Layton</h2>
+
+    <!-- Texto en negrita -->
+    <p style="text-align:justify; font-size:18px; line-height:1.6; margin-bottom:20px;">
+      <strong>
+        Enhorabuena por cumplir un año más señorita que se llama Metta y que se apellida Jess, gracias por todo lo que haz hecho por nosotros y perdón por tantas tonterías que hacemos.
+        <br><br>
+        Que este dia sea tan encantador como tú, mujer elegante, llena de gracia y belleza en cada paso que das. Hoy todos los pollitos celebran tu existencia y yo me uno a esa celebración ya que estoy agradecido por cada instante que compartimos por eso espero que tu vida sea tan brillante y radiante como tú ya lo eres.
+        <br><br>
+        ¡Te deseo un año lleno de grandes momentos! ¡Feliz cumpleaños, mujer hermosa!
+      </strong>
+    </p>
+
+    <!-- Imagen grande con ampliación al hacer clic -->
+    <img src="laytonimagen.png"
+         alt="Regalo de Layton"
+         onclick="abrirModal(this.src)"
+         style="width:100%; border-radius:15px; 
+                box-shadow:0 0 15px rgba(0,0,0,.3); 
+                cursor:pointer; margin-bottom:20px;">
+
+    <button class="boton" onclick="volver()">Volver</button>
+  </div>
+</div>
+
+<div id="Razor" class="pantalla">
+  <div class="contenido">
+    <h2>Razor</h2>
+
+    <!-- Texto en negrita -->
+    <p style="text-align:justify; font-size:18px; line-height:1.6; margin-bottom:20px;">
+      <strong>
+        Empanadas. Querida jess, vengo a desearle un feliz cumpleaños y que dios la bendiga y que este año sea de muchos éxitos y bendiciones, espero que la pases bien en tu día especial y le deseo lo mejor Jess chiquita, que cumplas muchos más de vida y salud.
+        <br><br>
+        Att: RZ, osea Razor
+      </strong>
+    </p>
+
+    <!-- Gif grande con ampliación al hacer clic -->
+    <img src="razorgif.gif"
+         alt="Regalo de Razor"
+         onclick="abrirModal(this.src)"
+         style="width:100%; border-radius:15px; 
+                box-shadow:0 0 15px rgba(0,0,0,.3); 
+                cursor:pointer; margin-bottom:20px;">
+
+    <button class="boton" onclick="volver()">Volver</button>
+  </div>
+</div>
+
+<!-- 🔥 ÚNICA SECCIÓN MODIFICADA -->
+<div id="Bryanatsu" class="pantalla">
+<div class="contenido">
+<h2>Bryanatsu</h2>
+
+<audio src="bryanaudio.mp3" controls style="width:100%; margin-bottom:25px;"></audio>
+
+<img src="bryanfoto.png" style="width:100%; border-radius:15px; box-shadow:0 0 15px rgba(0,0,0,.3);">
+
+<button class="boton" onclick="volver()">Volver</button>
+</div>
+</div>
+
+<div id="Ian" class="pantalla">
+  <div class="contenido">
+    <h2>Ian (Wraith)</h2>
+
+    <!-- TEXTO VISIBLE -->
+    <p>
+      Buenas tardes o noches querida Jessica Ramirez Martinez 
+      (no se llama así pero está chistoso)
+    </p>
+
+    <p>
+      Vengo del 5A para decirles pedir una sillas ya que el profe de historia 
+      no nos deja continuar si todos no están sentados.
+    </p>
+
+    <!-- BOTÓN PARA MOSTRAR TEXTO SECRETO -->
+    <button class="boton" onclick="mostrarSecreto('Ian')">Ver mensaje secreto</button>
+
+    <!-- TEXTO SECRETO INVISIBLE -->
+    <p class="texto-secreto" style="display:none;">
+      Feliz cumpleaños, hemos pasado por tantas cosas en tan poco tiempo. 
+      Resulta que acá nuestra compañera Jessica es una gran amiga porque alchile 
+      las conversaciones a las 4 de la mañana están chistosas, a veces y de las 
+      pocas que jugamos fue divertido y cuando toca pelis y mejor fue ver el 
+      Lorax ja pobres los que no han visto el Lorax con jee puro nuv.  
+
+      Dejando de lado eso, gracias por los momentos de diversión y a veces 
+      distracción de otras cosas. Ha sido muy divertido y la verdad agradezco 
+      las pocas platicas que tenemos y los relatos que tal vez sean pocos, oh 
+      muchos no se cómo lo consideres.  
+
+      Ha sido agradable poder conocer cositas más personales y la cierta 
+      confianza que tú y yo tenemos. Así que es muy lindo poder verte cumplir 
+      otro año junto a todos nosotros y a los pollos.  
+
+      Jamás podré olvidar y siempre te molestaré con lo de tu primito que me 
+      espantaste a mi y a Mayc.  
+
+      Genuinamente un feliz cumpleaños de mi parte y que chifle su madre el 
+      América.  
+
+      Atte:  
+      Ian el cuarto más pro porque Lucina Bryan y Maisc van primero
+    </p>
+
+    <!-- IMAGEN GRANDE CON AMPLIACIÓN -->
+    <img src="ianimagen.png"
+         alt="Regalo de Ian"
+         onclick="abrirModal(this.src)"
+         style="width:100%; border-radius:15px; box-shadow:0 0 15px rgba(0,0,0,.3); cursor:pointer; margin-top:20px;">
+
+    <button class="boton" onclick="volver()">Volver</button>
+  </div>
+</div>
+
+<div id="Lucinaruki" class="pantalla">
+  <div class="contenido">
+    <h2>Lucinaruki</h2>
+    <img src="lucinadibujo.png"
+         alt="Regalo de Lucinaruki"
+         onclick="abrirModal(this.src)"
+         style="width:100%; border-radius:15px; box-shadow:0 0 15px rgba(0,0,0,.3); cursor:pointer;">
+    <button class="boton" onclick="volver()">Volver</button>
+  </div>
+</div>
+
+<div id="Pollitoluis" class="pantalla">
+  <div class="contenido">
+    <h2>Pollitoluis</h2>
+
+    <!-- Texto en negrita -->
+    <p style="text-align:justify; font-size:18px; line-height:1.6; margin-bottom:20px;">
+      <strong>
+        Hola mi mettajess Kiubo ando bn fococrispis aorita i no me agarró la inspiración des chetspirk así k le mando un feliz cumplanios la kiero mucho psdt cristalix pon esto, mettajes de kumplanios te dedico este churrito
+      </strong>
+    </p>
+
+    <!-- Imagen grande con ampliación al hacer clic -->
+    <img src="luisimagen.png"
+         alt="Regalo de Pollitoluis"
+         onclick="abrirModal(this.src)"
+         style="width:100%; border-radius:15px; 
+                box-shadow:0 0 15px rgba(0,0,0,.3); 
+                cursor:pointer; margin-bottom:20px;">
+
+    <button class="boton" onclick="volver()">Volver</button>
+  </div>
+</div>
+
+<!-- Misael con imagen grande y ampliable -->
+<div id="Misael" class="pantalla">
+  <div class="contenido">
+    <h2>Misael</h2>
+    <p style="text-align:center; margin-bottom:15px;">
+      <strong>Feliz cumpleaños Mettajess ATT: MISAEL</strong>
+    </p>
+    <img src="misaeldibujo.png"
+         alt="Dibujo de Misael"
+         onclick="abrirModal(this.src)"
+         style="width:100%; border-radius:15px; box-shadow:0 0 15px rgba(0,0,0,.3); cursor:pointer;">
+    <button class="boton" onclick="volver()">Volver</button>
+  </div>
+</div>
+
+<div id="Maycsito" class="pantalla">
+  <div class="contenido">
+    <h2>Maycsito</h2>
+
+    <!-- Texto en negrita -->
+    <p style="text-align:justify; font-size:18px; line-height:1.6; margin-bottom:20px;">
+      <strong>
+        Hermana de otra vida, hoy solo quiero decirte que me siento afortunadísimo de tenerte en mi vida. Gracias por considerarme tu hermano, por tu cotorreo, por los momentos que hemos compartido y por simplemente ser tú.
+        <br><br>
+        Aunque me haya olvidado del número exacto de tus vueltas al sol, lo que nunca se olvida es lo especial que eres y lo mucho que te quiero. Que este año te traiga pura risa, aventuras y todo lo chingón que te mereces.
+        <br><br>
+        Disfruta tu día a full, y recuerda que aquí tienes un hermano que siempre te apoya y te cuida, aunque sea a la distancia. ❤️
+        <br><br>
+        Feliz cumpleaños MettaJess!!!🎉
+      </strong>
+    </p>
+
+    <!-- Imagen grande con ampliación al hacer clic -->
+    <img src="maycimagen.png"
+         alt="Regalo de Maycsito"
+         onclick="abrirModal(this.src)"
+         style="width:100%; border-radius:15px; 
+                box-shadow:0 0 15px rgba(0,0,0,.3); 
+                cursor:pointer; margin-bottom:20px;">
+
+    <button class="boton" onclick="volver()">Volver</button>
+  </div>
+</div>
+
+<!-- DanÆ con imagen grande y ampliable -->
+<div id="DanAE" class="pantalla">
+  <div class="contenido">
+    <h2>DanÆ</h2>
+    <p style="text-align:center; margin-bottom:15px;">
+      <strong>Feliiiz cumpleaños bella preciosa. Que te la pases muy bonito en tu día, que te lo mereces. Gracias por todo muak muak tqm❤️ ATT: DanÆ</strong>
+    </p>
+    <img src="danaedibujo.png"
+         alt="Dibujo de DanÆ"
+         onclick="abrirModal(this.src)"
+         style="width:100%; border-radius:15px; box-shadow:0 0 15px rgba(0,0,0,.3); cursor:pointer;">
+    <button class="boton" onclick="volver()">Volver</button>
+  </div>
+</div>
+
+<div id="Hioloas" class="pantalla">
+  <div class="contenido">
+    <h2>Hioloas</h2>
+
+    <!-- Video en grande -->
+    <video src="hioloasvideo.mp4" controls
+           style="width:100%; border-radius:15px; 
+                  box-shadow:0 0 15px rgba(0,0,0,.3); 
+                  margin-bottom:20px;">
+      Tu navegador no soporta el elemento de video.
+    </video>
+
+    <button class="boton" onclick="volver()">Volver</button>
+  </div>
+</div>
+
+<div id="Purple" class="pantalla">
+  <div class="contenido">
+    <h2>Purple</h2>
+
+    <!-- Imagen grande con ampliación al hacer clic -->
+    <img src="purpleimagen.png"
+         alt="Regalo de Purple"
+         onclick="abrirModal(this.src)"
+         style="width:100%; border-radius:15px; 
+                box-shadow:0 0 15px rgba(0,0,0,.3); 
+                cursor:pointer; margin-bottom:20px;">
+
+    <button class="boton" onclick="volver()">Volver</button>
+  </div>
+</div>
+
+<div id="Jazmin" class="pantalla">
+  <div class="contenido">
+    <h2>Jazmin</h2>
+
+    <!-- Audio encima de la imagen -->
+    <audio controls style="width:100%; margin-bottom:20px;">
+      <source src="jazminaudio.mp3" type="audio/mpeg">
+      Tu navegador no soporta el elemento de audio.
+    </audio>
+
+    <!-- Imagen grande con ampliación al hacer clic -->
+    <img src="jazminimagen.png"
+         alt="Regalo de Jazmin"
+         onclick="abrirModal(this.src)"
+         style="width:100%; border-radius:15px; 
+                box-shadow:0 0 15px rgba(0,0,0,.3); 
+                cursor:pointer; margin-bottom:20px;">
+
+    <button class="boton" onclick="volver()">Volver</button>
+  </div>
+</div>
+
+<div id="Funas" class="pantalla">
+  <div class="contenido">
+    <h2>Funas</h2>
+
+    <!-- Imagen grande con ampliación al hacer clic -->
+    <img src="funasfoto.png"
+         alt="Regalo de Funas"
+         onclick="abrirModal(this.src)"
+         style="width:100%; border-radius:15px; 
+                box-shadow:0 0 15px rgba(0,0,0,.3); 
+                cursor:pointer; margin-bottom:20px;">
+
+    <button class="boton" onclick="volver()">Volver</button>
+  </div>
+</div>
+
+<div id="Brocoli" class="pantalla">
+  <div class="contenido">
+    <h2>Brocoli</h2>
+
+    <!-- Texto en negrita -->
+    <p style="text-align:justify; font-size:18px; line-height:1.6; margin-bottom:20px;">
+      <strong>
+        Dijo brocoli que Talvez no se pasaba por que estaría ocupado pero de todos modos muy feliz cumpleaños
+      </strong>
+    </p>
+
+    <!-- Imagen grande con ampliación al hacer clic -->
+    <img src="brocoliimagen.png"
+         alt="Regalo de Brocoli"
+         onclick="abrirModal(this.src)"
+         style="width:100%; border-radius:15px; 
+                box-shadow:0 0 15px rgba(0,0,0,.3); 
+                cursor:pointer; margin-bottom:20px;">
+
+    <button class="boton" onclick="volver()">Volver</button>
+  </div>
+</div>
+
+<div id="Yopo" class="pantalla">
+  <div class="contenido">
+    <h2>Yopo</h2>
+
+    <!-- Texto en negrita -->
+    <p style="text-align:justify; font-size:18px; line-height:1.6; margin-bottom:20px;">
+      <strong>
+        Estas son las mañanitas que cantaba el Rey David, a las tilinas más toyotas te las cantamos a ti, na nocierto mapu :3 
+        🎉Muchas pero muchas felicidades querida Jessiwi, la queridísima mamá de los pollitos🎉. Espero la pases súper súper bien en tu día especial y que así como te celebramos el día de hoy, te celebremos por muchos años más y sigamos acompañandote por mucho tiempo más. Estos años que llevo siguiendote y estar presente en cada momento que compartes con nosotros los pollitos son momentos que jamás olvidaré, nunca pensé que podría permanecer aquí por varios años, estar constante con los directos y en las dinámicas que siempre tienes para nosotros, y en las cuales siempre la pasamos bien, te digo algo al respecto? No me arrepiento de nada, a cada uno de nosotros nos has marcado de una manera especial y ten por seguro que ninguno de nosotros jamás olvidará cada momento que pasamos contigo. Sabes que siempre estaré agradecido de haberte conocido y que si tuviera la oportunidad de repetir ese día en el que entré a un stream tuyo por primera vez lo haría sin duda, y ahora que tuve la posibilidad de poder conocerte en persona pude darme cuenta de dos cosas, la primera, que estás bien chaneque come danonino muejejeje, y la segunda, que eres tal cual cómo te muestras a través de la pantalla, una chica dulce, encantadora y con un corazón tan grande que no le cabe en el pecho, y aún recuerdo esos abrazos que recibí de tu parte que hasta sentí que me partía en dos, sinceramente y con todo mi cariño tengo que decir que fueron de los mejores abrazos que me ha tocado recibir y espero recibir muchos más. La vibra que transmites es única e inigualable, personas tan agradables e increibles como tú no se encuentran tan fácilmente en este basto mundo, en el que por azares del destino llegaste en el momento justo para formar parte en un rinconsote de nuestros kokoros. Que pases un bonito cumpleaños y que sigas cumpliendo muchos años más. Años en los que podamos seguir viendote crecer y lograr tus metas, que lo mejor del mundo venga para ti siempre, mereces todo lo maravilloso del mundo. Y espero en los próximos años sigamos estando ahí para ti y que tú estés ahí para nosotros, y que nunca olvides lo mucho que te queremos y lo importante que eres para tus queridos pollitos, ya que a más de uno le has alegrado los días y las noches en los momentos más complicados y les has dado motivos para seguir adelante con tu buena actitud y energía que nos cautiva y nos encanta siempre, muchas gracias por llegar a nuestras vidas Jess.
+        <br><br>
+        Tekueme tumoch🤙🏻
+      </strong>
+    </p>
+
+    <!-- Imagen grande 1 -->
+    <img src="yopoimagen1.png"
+         alt="Regalo de Yopo 1"
+         onclick="abrirModal(this.src)"
+         style="width:100%; border-radius:15px; 
+                box-shadow:0 0 15px rgba(0,0,0,.3); 
+                cursor:pointer; margin-bottom:20px;">
+
+    <!-- Imagen grande 2 -->
+    <img src="yopoimagen2.png"
+         alt="Regalo de Yopo 2"
+         onclick="abrirModal(this.src)"
+         style="width:100%; border-radius:15px; 
+                box-shadow:0 0 15px rgba(0,0,0,.3); 
+                cursor:pointer; margin-bottom:20px;">
+
+    <!-- Video -->
+    <video src="yopovideo.mp4" controls
+           style="width:100%; border-radius:15px; 
+                  box-shadow:0 0 15px rgba(0,0,0,.3); 
+                  margin-bottom:20px;">
+    </video>
+
+    <!-- Imagen pequeña flotando a la derecha -->
+    <img src="imagenyopo3.png"
+         alt="Detalle extra Yopo"
+         style="width:120px; position:absolute; right:20px; top:50%; 
+                transform:translateY(-50%); border-radius:50%; 
+                box-shadow:0 0 10px rgba(0,0,0,.3);">
+
+    <button class="boton" onclick="volver()">Volver</button>
+  </div>
+</div>
+
+<div id="BigBoy" class="pantalla">
+  <div class="contenido">
+    <h2>BigBoy</h2>
+
+    <!-- Video en grande -->
+    <video src="bigboyvideo.mp4" controls
+           style="width:100%; border-radius:15px; 
+                  box-shadow:0 0 15px rgba(0,0,0,.3); 
+                  margin-bottom:20px;">
+      Tu navegador no soporta el elemento de video.
+    </video>
+
+    <button class="boton" onclick="volver()">Volver</button>
+  </div>
+</div>
+
+<script>
+function mostrar(id){
+    document.querySelectorAll('.pantalla').forEach(p=>p.style.display='none');
+    document.getElementById(id).style.display='block';
+}
+function volver(){
+    document.querySelectorAll('.pantalla').forEach(p=>p.style.display='none');
+    document.getElementById('inicio').style.display='block';
+}
+function abrirModal(src){
+    document.getElementById('modalImg').src = src;
+    document.getElementById('modal').style.display='flex';
+}
+function cerrarModal(){
+    document.getElementById('modal').style.display='none';
+}
+</script>
+
+<script>
+  function mostrarSecreto(id) {
+    const secreto = document.querySelector(`#${id} .texto-secreto`);
+    if (secreto.style.display === "none") {
+      secreto.style.display = "block"; // aparece
+    } else {
+      secreto.style.display = "none";  // se oculta si vuelves a presionar
+    }
+  }
+</script>
+</body>
+</html>
+
+</body>
+</html>

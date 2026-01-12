@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Créditos</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background-color: black;
+            color: white;
+            font-family: Arial, Helvetica, sans-serif;
+            font-weight: bold;
+            overflow: hidden;
+            text-align: center;
+        }
+
+        #start-btn {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            background: white;
+            color: black;
+            padding: 20px 40px;
+            font-size: 24px;
+            font-weight: bold;
+            border: none;
+            cursor: pointer;
+            border-radius: 10px;
+        }
+
+        .creditos-container {
+            position: absolute;
+            bottom: -100%;
+            width: 100%;
+            text-align: center;
+            padding: 50px;
+            display: none; /* oculto al inicio */
+        }
+
+        .creditos-container h1 {
+            font-size: 48px;
+            margin-bottom: 40px;
+        }
+
+        .creditos-container h2 {
+            font-size: 32px;
+            margin-top: 60px;
+            margin-bottom: 20px;
+        }
+
+        .creditos-container p {
+            font-size: 22px;
+            margin: 8px 0;
+        }
+
+        @keyframes subirCreditos {
+            from {
+                bottom: -100%;
+            }
+            to {
+                bottom: 100%;
+            }
+        }
+
+        .animar {
+            display: block;
+            animation: subirCreditos 120s linear forwards;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Música -->
+    <audio id="musica" loop>
+        <source src="creditos.mp3" type="audio/mpeg">
+        Tu navegador no soporta audio.
+    </audio>
+
+    <!-- Botón de inicio -->
+    <button id="start-btn">Click para empezar los créditos</button>
+
+    <!-- Créditos -->
+    <div class="creditos-container" id="creditos">
+
+        <h1>CRÉDITOS</h1>
+
+        <h2>PÁGINA DE CUMPLEAÑOS PARA METTAJESS</h2>
+
+        <p>Una producción hecha con amor</p>
+        <p>Paciencia</p>
+        <p>Creatividad</p>
+        <p>Desvelos</p>
+
+        <h2>DIRECCIÓN GENERAL</h2>
+        <p>CRISTALIXVT</p>
+
+        <h2>IDEA ORIGINAL</h2>
+        <p>CRISTALIXVT</p>
+
+        <h2>DESARROLLO COMPLETO DE LA PÁGINA</h2>
+        <p>CRISTALIXVT</p>
+        <p>Línea por línea</p>
+        <p>Idea por idea</p>
+        <p>Error por error</p>
+
+        <h2>DISEÑO VISUAL</h2>
+        <p>CRISTALIXVT</p>
+
+        <h2>PROGRAMACIÓN</h2>
+        <p>HTML - CRISTALIXVT</p>
+        <p>CSS - CRISTALIXVT</p>
+        <p>JavaScript - CRISTALIXVT</p>
+
+        <h2>REGALOS HECHOS POR</h2>
+        
+<p>Black</p>
+<p>Katkat</p>
+<p>Cowokie</p>
+<p>Missvalcrep</p>
+<p>Bryanatsu</p>
+<p>CristalixVT</p>
+<p>Maycsito</p>
+<p>Cuate</p>
+<p>Tb ans</p>
+<p>Carlitos</p>
+<p>Layton</p>
+<p>Razor</p>
+<p>Ian (Wraith)</p>
+<p>Lucinaruki</p>
+<p>Pollitoluis</p>
+<p>Misael</p>
+<p>DanÆ</p>
+<p>Hioloas</p>
+<p>Purple</p>
+<p>Jazmin</p>
+<p>Funas</p>
+<p>Brocoli</p>
+<p>Antonio</p>
+<p>Yopo</p>
+<p>BigBoy</p>
+
+        <h2>RECOLECCIÓN DE LOS POLLITOS</h2>
+        <p>CRISTALIXVT</p>
+
+        <h2>ORGANIZACIÓN DE LOS REGALOS</h2>
+        <p>CRISTALIXVT</p>
+
+        <h2>COORDINACIÓN GENERAL</h2>
+        <p>CRISTALIXVT</p>
+
+        <h2>APOYO MORAL</h2>
+        <p>Monster</p>
+        <p>Música</p>
+        <p>Cowokie</p>
+
+        <h2>TESTING</h2>
+        <p>CRISTALIXVT probando cosas</p>
+        <p>CRISTALIXVT rompiendo cosas</p>
+        <p>CRISTALIXVT arreglando cosas</p>
+
+        <h2>ERRORES ENCONTRADOS</h2>
+        <p>Muchos</p>
+
+        <h2>ERRORES SOLUCIONADOS</h2>
+        <p>También muchos</p>
+
+        <h2>DETALLES EXTRA</h2>
+        <p>Todo pensado con cariño</p>
+        <p>Todo hecho a mano</p>
+        <p>Todo desde cero</p>
+
+        <h2>AGRADECIMIENTOS ESPECIALES</h2>
+        <p>MettaJess 💖</p>
+        <p>Los Pollitos 🐥</p>
+        <p>La paciencia infinita</p>
+
+        <h2>MENSAJE FINAL</h2>
+        <p>Feliz cumpleaños 🎉</p>
+        <p>Esta página fue hecha con mucho esfuerzo</p>
+        <p>Y mucho cariño</p>
+
+        <h2>AUTOR TOTAL DEL PROYECTO</h2>
+        <p>CRISTALIXVT</p>
+
+        <p style="margin-top: 80px;">FIN</p>
+
+    </div>
+
+    <script>
+        const startBtn = document.getElementById("start-btn");
+        const musica = document.getElementById("musica");
+        const creditos = document.getElementById("creditos");
+
+        startBtn.addEventListener("click", () => {
+            musica.play();
+            creditos.classList.add("animar");
+            startBtn.style.display = "none"; // ocultar el botón
+        });
+    </script>
+
+<script>
+    const imagenesPNG = [
+        "brocoliimagen.png",
+        "cowokieimagen.png",
+        "bryanfoto.png",
+        "carlitosimagen.png",
+        "cristalixfoto1.png",
+        "cristalixfoto2.png",
+        "cuatedibujo.png",
+        "danaedibujo.png",
+        "funasfoto.png",
+        "ianimagen.png",
+        "imagenyopo3.png",
+        "jazminimagen.png",
+        "katkatdibujo.png",
+        "laytonimagen.png",
+        "lucinadibujo.png",
+        "luisimagen.png",
+        "maycimagen.png",
+        "misaeldibujo.png",
+        "missdibujo.png",  // ← aquí estaba el error, faltaba la coma
+        "purpleimagen.png",
+        "yopoimagen2.png",
+        "yopoimagen1.png"
+    ];
+
+    function crearImagenAnimada() {
+        const img = document.createElement("img");
+        img.src = imagenesPNG[Math.floor(Math.random() * imagenesPNG.length)];
+        img.style.position = "absolute";
+        img.style.zIndex = "0";
+        img.style.width = "80px";
+        img.style.opacity = "0";
+        img.style.transition = "opacity 2s ease-in-out";
+
+        const lado = Math.random() < 0.5 ? "left" : "right";
+        img.style[lado] = "10px";
+        img.style.top = Math.floor(Math.random() * window.innerHeight) + "px";
+
+        document.body.appendChild(img);
+
+        setTimeout(() => {
+            img.style.opacity = "1";
+        }, 100);
+
+        setTimeout(() => {
+            img.style.opacity = "0";
+            setTimeout(() => {
+                img.remove();
+            }, 2000);
+        }, 6000);
+    }
+
+    function iniciarAnimacionesLaterales() {
+        setInterval(crearImagenAnimada, 1500);
+    }
+
+    startBtn.addEventListener("click", () => {
+        musica.play();
+        creditos.classList.add("animar");
+        startBtn.style.display = "none";
+        iniciarAnimacionesLaterales(); // iniciar animaciones al comenzar
+    });
+</script>
+
+</body>
+</html>
